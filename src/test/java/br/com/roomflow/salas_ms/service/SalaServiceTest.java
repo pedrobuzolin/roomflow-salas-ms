@@ -46,7 +46,7 @@ class SalaServiceTest {
         class Sucesso {
             @DisplayName("Dado uma sala com todos os dados")
             @Test
-            void teste1() {
+            void dadosValidos() {
                 CadastroSalaDto dto = new CadastroSalaDto("Sala Azul", 20);
                 Sala salaSalva = criarSala(1L, "Sala Azul", 20);
                 when(repository.existsByNome("Sala Azul")).thenReturn(false);
@@ -65,7 +65,7 @@ class SalaServiceTest {
 
             @DisplayName("Dado um nome ja cadastrado")
             @Test
-            void teste1() {
+            void nomeJaCadastrado() {
                 CadastroSalaDto dto = new CadastroSalaDto("Sala Azul", 20);
                 when(repository.existsByNome("Sala Azul")).thenReturn(true);
 
@@ -85,7 +85,7 @@ class SalaServiceTest {
 
             @DisplayName("Dado um sala com dados válidos")
             @Test
-            void teste1() {
+            void dadosValidos() {
                 Sala sala = criarSala(1L, "Sala Azul", 20);
                 when(repository.findById(1L)).thenReturn(Optional.of(sala));
 
@@ -105,7 +105,7 @@ class SalaServiceTest {
 
             @DisplayName("Dado um nome ja cadastrado")
             @Test
-            void teste1() {
+            void nomeJaCadastrado() {
                 Sala sala = criarSala(1L, "Sala Azul", 20);
                 when(repository.findById(1L)).thenReturn(Optional.of(sala));
 
@@ -119,7 +119,7 @@ class SalaServiceTest {
 
             @DisplayName("Dado uma sala inexistente")
             @Test
-            void teste2() {
+            void salaInexistente() {
                 AtualizacaoSalaDto dto = new AtualizacaoSalaDto("Sala Amarela", 30);
                 when(repository.findById(1L)).thenReturn(Optional.empty());
 
@@ -138,7 +138,7 @@ class SalaServiceTest {
 
             @DisplayName("Ao buscar uma sala com ID existente")
             @Test
-            void teste1() {
+            void idExistente() {
                 Sala sala = criarSala(1L, "Sala Azul", 20);
                 when(repository.findById(1L)).thenReturn(Optional.of(sala));
 
@@ -150,7 +150,7 @@ class SalaServiceTest {
 
             @DisplayName("Ao trazer lista de salas ativas")
             @Test
-            void teste2() {
+            void listaSalasAtivas() {
                 Sala sala = criarSala(1L, "Sala Azul", 20);
                 Sala sala2 = criarSala(2L, "Sala Rosa", 30);
                 when(repository.findAllByAtivaTrue(Sort.by(Sort.Direction.ASC,"nome"))).thenReturn(List.of(sala, sala2));
@@ -171,7 +171,7 @@ class SalaServiceTest {
 
             @DisplayName("Ao tentar buscar sala desativada")
             @Test
-            void teste1() {
+            void salaDesativada() {
                 when(repository.findById(1L)).thenReturn(Optional.empty());
 
                 assertThrows(RecursoNaoEncontradoException.class, () -> service.buscarSalaPorId(1L));
@@ -188,7 +188,7 @@ class SalaServiceTest {
         class Sucesso {
             @DisplayName("Dado uma sala com dados válidos e ativo")
             @Test
-            void teste1() {
+            void dadosValidos() {
                 Sala sala = criarSala(1L, "Sala Azul", 20);
                 when(repository.findById(1L)).thenReturn(Optional.of(sala));
 
@@ -204,7 +204,7 @@ class SalaServiceTest {
 
             @DisplayName("Dado uma sala inexistente")
             @Test
-            void teste1() {
+            void salaInexistente() {
                 when(repository.findById(1L)).thenReturn(Optional.empty());
 
                 assertThrows(RecursoNaoEncontradoException.class, () -> service.desativarSala(1L));
@@ -221,7 +221,7 @@ class SalaServiceTest {
         class Sucesso {
             @DisplayName("Dado uma sala com dados válidos e ativo")
             @Test
-            void teste1() {
+            void dadosValidosEAtivo() {
                 Sala sala = criarSala(1L, "Sala Azul", 20);
                 setField(sala,"ativa", false);
                 when(repository.findById(1L)).thenReturn(Optional.of(sala));
@@ -238,7 +238,7 @@ class SalaServiceTest {
 
             @DisplayName("Dado uma sala inexistente")
             @Test
-            void teste1() {
+            void salaInexistente() {
                 when(repository.findById(1L)).thenReturn(Optional.empty());
 
                 assertThrows(RecursoNaoEncontradoException.class, () -> service.ativarSala(1L));
