@@ -20,7 +20,7 @@ class SalaTest {
 
             @DisplayName("Dado uma sala com dados validos")
             @Test
-            void teste1() {
+            void dadosValidos() {
                 Sala sala = criarSala();
 
                 assertEquals("Sala Azul", sala.getNome());
@@ -34,31 +34,31 @@ class SalaTest {
         class Falha {
             @DisplayName("Dado uma sala com nome em branco")
             @Test
-            void teste1() {
+            void nomeEmBranco() {
                 assertThrows(ValidacaoException.class, () -> new Sala("", 20));
             }
 
             @DisplayName("Dado uma sala com capacidade nula")
             @Test
-            void teste2() {
+            void capacidadeNula() {
                 assertThrows(ValidacaoException.class, () -> new Sala("Sala Azul", null));
             }
 
             @DisplayName("Dado uma sala com capacidade igual a zero")
             @Test
-            void teste3() {
+            void capacidadeIgualZero() {
                 assertThrows(ValidacaoException.class, () -> new Sala("Sala Azul", 0));
             }
 
             @DisplayName("Dado uma sala com capacidade negativa")
             @Test
-            void teste4() {
+            void capacidadeNegativa() {
                 assertThrows(ValidacaoException.class, () -> new Sala("Sala Azul", -5));
             }
 
             @DisplayName("Dado uma sala com nome null")
             @Test
-            void teste5() {
+            void nomeNull() {
                 assertThrows(ValidacaoException.class, () -> new Sala(null, 20));
             }
         }
@@ -74,7 +74,7 @@ class SalaTest {
 
             @DisplayName("Dado uma sala com dados válidos")
             @Test
-            void teste1() {
+            void dadosValidos() {
                 Sala sala = criarSala();
 
                 sala.atualizarDados("Sala Verde", 30);
@@ -90,7 +90,7 @@ class SalaTest {
 
             @DisplayName("Dado uma sala com nome em branco")
             @Test
-            void teste1() {
+            void nomeEmBranco() {
                 Sala sala = criarSala();
 
                 assertThrows(ValidacaoException.class, () -> sala.atualizarDados("", 20));
@@ -99,7 +99,7 @@ class SalaTest {
 
             @DisplayName("Dado uma sala com capacidade nula")
             @Test
-            void teste2() {
+            void capacidadeNula() {
                 Sala sala = criarSala();
 
                 assertThrows(ValidacaoException.class, () -> sala.atualizarDados("Sala Azul", null));
@@ -108,7 +108,7 @@ class SalaTest {
 
             @DisplayName("Dado uma sala com capacidade igual a zero")
             @Test
-            void teste3() {
+            void capacidadeIgualZero() {
                 Sala sala = criarSala();
 
                 assertThrows(ValidacaoException.class, () -> sala.atualizarDados("Sala Azul", 0));
@@ -117,7 +117,7 @@ class SalaTest {
 
             @DisplayName("Dado uma sala com capacidade negativa")
             @Test
-            void teste4() {
+            void capacidadeNegativa() {
                 Sala sala = criarSala();
 
                 assertThrows(ValidacaoException.class, () -> sala.atualizarDados("Sala Azul", -30));
@@ -126,7 +126,7 @@ class SalaTest {
 
             @DisplayName("Dado uma sala com nome nulo")
             @Test
-            void teste5() {
+            void nomeNulo() {
                 Sala sala = criarSala();
 
                 assertThrows(ValidacaoException.class, () -> sala.atualizarDados(null, 20));
@@ -144,7 +144,7 @@ class SalaTest {
         class Sucesso {
             @DisplayName("Dado uma sala com dados válidos")
             @Test
-            void teste1() {
+            void dadosValidos() {
                 Sala sala = criarSala();
 
                 sala.desativarSala();
@@ -162,7 +162,7 @@ class SalaTest {
         class Sucesso {
             @DisplayName("Dado uma sala com dados válidos")
             @Test
-            void teste1() {
+            void dadosValidos() {
                 Sala sala = criarSala();
                 setField(sala, "ativa", false);
 

@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 
 import java.time.Instant;
 import java.util.List;
@@ -141,6 +143,24 @@ public class GlobalExceptionHandler {
                 "Ocorreu um erro interno ao processar a requisição."
         );
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(problem);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ProblemDetail tratarNaoAutenticado(AuthenticationException ex) {
+        return criarProblem(
+                HttpStatus.UNAUTHORIZED,
+                "Não autenticado",
+                "Token ausente, inválido ou expirado."
+        );
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ProblemDetail tratarAcessoNegado(AccessDeniedException ex) {
+        return criarProblem(
+                HttpStatus.FORBIDDEN,
+                "Acesso negado",
+                "Você não tem permissão para executar esta operação."
+        );
     }
 
     private ResponseEntity<ProblemDetail> tratarErrorResponse(ErrorResponse errorResponse, Exception ex) {
