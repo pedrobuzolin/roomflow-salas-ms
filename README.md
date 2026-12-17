@@ -1,10 +1,18 @@
 # salas-ms
 
+[![CI](https://github.com/pedrobuzolin/roomflow-salas-ms/actions/workflows/ci.yml/badge.svg)](https://github.com/pedrobuzolin/roomflow-salas-ms/actions/workflows/ci.yml)
+
 Microsserviço de salas do [Roomflow](https://github.com/pedrobuzolin/roomflow-microsservicos), um sistema de reserva de salas. Para rodar o conjunto completo, use o repositório central.
 
 - **Porta:** 8083
 - **Banco:** PostgreSQL `roomflow_salas`, gerenciado com Flyway
-- **Stack:** Java 26, Spring Boot 4.1, Spring Data JPA, Spring Security (OAuth2 Resource Server), Testcontainers
+- **Stack:** Java 26, Spring Boot 4.1, Spring Data JPA, Spring Security (OAuth2 Resource Server), Testcontainers e springdoc-openapi
+
+## Documentação da API
+
+Com o serviço no ar, o Swagger UI fica em `http://localhost:8083/swagger-ui.html` e o JSON OpenAPI em `http://localhost:8083/v3/api-docs`. As duas rotas são públicas.
+
+Para testar rotas protegidas pelo Swagger UI, faça login em `POST /api/v1/auth/login` (usuarios-ms), copie o `accessToken`, clique em **Authorize** e cole o token, sem a palavra `Bearer`.
 
 ## Endpoints
 
@@ -66,6 +74,8 @@ O compose sobe a aplicação e o banco (porta 5434 no host). Para obter um token
 ./mvnw test      # 39 testes unitários e de controller (sem Docker)
 ./mvnw verify    # inclui os 3 testes de integração (precisa do Docker aberto)
 ```
+
+O CI no GitHub Actions roda `mvn verify` a cada push, com os testes unitários e os de integração.
 
 Os testes de controller usam tokens simulados (`jwt()` do `spring-security-test`).
 
